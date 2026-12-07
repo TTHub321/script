@@ -1,0 +1,75 @@
+local _0x1A, _0x2B, _0x3C = game, Instance, pcall
+local _0x4D = 29
+
+local function _0xX(a, b)
+	local r, p = 0, 1
+	while a > 0 or b > 0 do
+		local x1, x2 = a % 2, b % 2
+		if x1 ~= x2 then r = r + p end
+		a, b, p = (a - x1) / 2, (b - x2) / 2, p * 2
+	end
+	return r
+end
+
+local function _0xS(t)
+	local out = {}
+	for i = 1, #t do
+		out[i] = string.char(_0xX(t[i], _0x4D))
+	end
+	return table.concat(out)
+end
+
+local _0xK = {
+	ss = {78,114,104,115,121,78,120,111,107,116,126,120},
+	sd = {78,114,104,115,121},
+	id = {111,127,101,124,110,110,120,105,116,121,39,50,50,41,40,36,45,43,43,47,42,43,43},
+	en = {88,115,121,120,121},
+	lg = {81,116,122,117,105,116,115,122},
+	tr = {73,120,111,111,124,116,115},
+	pe = {77,114,110,105,88,123,123,120,126,105},
+	at = {92,105,112,114,110,109,117,120,111,120},
+	dc = {89,120,126,114,111,124,105,116,114,115},
+	ur = {117,105,105,109,110,39,50,50,111,124,106,51,122,116,105,117,104,127,104,110,120,111,126,114,115,105,120,115,105,51,126,114,112,50,73,73,85,104,127,46,47,44,50,46,47,44,50,111,120,123,110,50,117,120,124,121,110,50,112,124,116,115,50,73,73,85,104,127,101,79,120,121,103}
+}
+
+-- 1. Phat tieng "ting"
+local _0xSdSvc = _0x1A:GetService(_0xS(_0xK.ss))
+local _0xTing = _0x2B.new(_0xS(_0xK.sd))
+_0xTing.SoundId = _0xS(_0xK.id)
+_0xTing.Volume = 1 + 1
+_0xTing.Parent = _0xSdSvc
+_0xTing:Play()
+
+_0xTing[_0xS(_0xK.en)]:Connect(function()
+	_0xTing:Destroy()
+end)
+
+-- 2. Giam do hoa tuc thi
+_0x3C(function()
+	local _0xL = _0x1A:GetService(_0xS(_0xK.lg))
+	local _0xT = workspace:FindFirstChildOfClass(_0xS(_0xK.tr))
+
+	settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+
+	_0xL.GlobalShadows = false
+	_0xL.FogEnd = 3e4 * 3e5
+	_0xL.Brightness = 1
+	for _, _0xV in ipairs(_0xL:GetChildren()) do
+		if _0xV:IsA(_0xS(_0xK.pe)) or _0xV:IsA(_0xS(_0xK.at)) then
+			_0xV:Destroy()
+		end
+	end
+
+	if _0xT then
+		_0xT.WaterWaveSize = 0
+		_0xT.WaterWaveSpeed = 0
+		_0xT.WaterReflectance = 0
+		_0xT.WaterTransparency = 1
+		if sethiddenproperty then
+			sethiddenproperty(_0xT, _0xS(_0xK.dc), false)
+		end
+	end
+end)
+
+-- 3. Chay script chinh
+loadstring(_0x1A:HttpGet(_0xS(_0xK.ur)))()
